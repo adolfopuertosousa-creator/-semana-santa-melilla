@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana Santa de Melilla - Cofradías, Itinerarios y Tradiciones</title>
+    <style>
+    /* ---------- Variables: Estética Cofrade Melillense ---------- */
+    :root {
+        --bg: #0f0f0f;
+        --bg-panel: #141414;
+        --accent: #c41e3a;      /* rojo cofrade carmesí */
+        --accent-soft: rgba(196, 30, 58, 0.15);
+        --fg: #fafafa;
+        --muted: #b0b0b0;
+        --border: #2a2a2a;
+        --card-bg: #1a1a1a;
+        --highlight-gold: #d4af37; /* dorado para acentos */
+        --success: #4a9b49;      /* verde para información positiva */
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.7;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    /* Fondo con textura sutil */
+    body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 100% 60% at 50% 40%, rgba(196, 30, 58, 0.05) 0%, transparent 50%),
+            radial-gradient(ellipse 80% 50% at 50% 60%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .wrapper {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow:
+            0 35px 100px rgba(0, 0, 0, 0.5),
+            0 0 0 1px rgba(196, 30, 58, 0.1),
+            inset 0 1px rgba(255, 255, 255, 0.02);
+    }
+
+    /* ---------- Header / Portada ---------- */
+    .header {
+        padding: 60px 40px 40px;
+        border-bottom: 4px solid var(--accent);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .header::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(135deg, transparent 40%, rgba(196, 30, 58, 0.2) 50%, transparent 60%);
+        pointer-events: none;
+    }
+
+    .header-container {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 720px;
+        margin: 0 auto;
+    }
+
+    .header-img {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--highlight-gold);
+        box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+        transition: transform 0.3s ease;
+    }
+
+    .header-img:hover {
+        transform: scale(1.05);
+    }
+
+    .header-title {
+        font-size: 3rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        color: var(--fg);
+        margin-bottom: 12px;
+    }
+
+    .header-subtitle {
+        font-size: 1.3rem;
+        color: var(--muted);
+        font-style: italic;
+    }
+
+    /* ---------- Badge Destacado ---------- */
+    .badge {
+        display: inline-block;
+        background: var(--accent);
+        color: #000;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 8px;
+    }
+
+    /* ---------- Navegación ---------- */
+    .nav {
+        padding: 0 40px 24px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav ul {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav a {
+        font-size: 1.1rem;
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+        position: relative;
+    }
+
+    .nav a:hover {
+        color: var(--accent);
+    }
+
+    .nav a::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent);
+        transition: width 0.3s;
+    }
+
+    .nav a:hover::after {
+        width: 100%;
+    }
+
+    /* ---------- Secciones ---------- */
+    .section {
+        padding: 48px 40px;
+    }
+
+    .section h2 {
+        font-size: 2rem;
+        color: var(--accent);
+        margin-bottom: 32px;
+        padding-bottom: 16px;
+        border-bottom: 3px solid var(--border);
+    }
+
+    .section h3 {
+        font-size: 1.4rem;
+        color: var(--highlight-gold);
+        margin-bottom: 20px;
+    }
+
+    /* ---------- Tarjetas de Cofradías ---------- */
+    .cofradia-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px;
+        margin-bottom: 24px;
+        transition: transform 0.2s, border-color 0.2s;
+        cursor: pointer;
+    }
+
+    .cofradia-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .cofradia-card h4 {
+        font-size: 1.3rem;
+        color: var(--fg);
+        margin-bottom: 12px;
+    }
+
+    .cofradia-card p {
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .cofradia-card .fecha-salida {
+        color: var(--highlight-gold);
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-top: 8px;
+        display: inline-block;
+    }
+
+    /* ---------- Cuadro de horarios ---------- */
+    .horario-container {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .horario-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .horario-table th,
+    .horario-table td {
+        border: 1px solid var(--border);
+        padding: 14px 16px;
+        text-align: left;
+    }
+
+    .horario-table th {
+        background: var(--bg-panel);
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .horario-table td {
+        color: var(--fg);
+    }
+
+    .horario-table tr:nth-child(even) td {
+        background: var(--bg-panel);
+    }
+
+    .horario-table tr:hover td {
+        background: var(--accent-soft);
+    }
+
+    /* ---------- Galería ---------- */
+    .galeria {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .galeria-item {
+        background: var(--bg-panel);
+        border-radius: 16px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+        position: relative;
+    }
+
+    .galeria-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .galeria-item:hover img {
+        transform: scale(1.08);
+    }
+
+    .galeria-item .galeria-texto {
+        padding: 12px;
+        background: rgba(196, 30, 58, 0.3);
+        backdrop-filter: blur(4px);
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+        padding: 32px 40px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 600px) {
+        .nav ul { gap: 16px; }
+        .header-title { font-size: 2rem; }
+        .section { padding: 32px 20px; }
+        .cofradia-card { padding: 24px; }
+    }
+
+    /* ---------- Animaciones ---------- */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section > * { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
+    .section > *:nth-child(1) { animation-delay: 0.1s; }
+    .section > *:nth-child(2) { animation-delay: 0.2s; }
+    .section > *:nth-child(3) { animation-delay: 0.3s; }
+    .section > *:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <!-- Header / Portada -->
+        <header class="header">
+            <div class="header-container">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=500&fit=crop" alt="Procesión Semana Santa Melilla" class="header-img">
+                <div>
+                    <h1 class="header-title">Semana Santa de Melilla</h1>
+                    <p class="header-subtitle">Tradición, devoción y arte cofrade en la Ciudad Autónoma</p>
+                    <span class="badge">De Interés Turístico Nacional</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navegación -->
+        <nav class="nav">
+            <ul>
+                <li><a href="#cofradias">Cofradías</a></li>
+                <li><a href="#itinerarios">Itinerarios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <!-- Sección: Cofradías -->
+        <section class="section" id="cofradias">
+            <h2>Las Cofradías y Hermandades</h2>
+
+            <div class="cofradia-card">
+                <h4>Cofradía del Cautivo</h4>
+                <p>Una de las más antiguas, con salida procesional el Miércoles Santo. Su paso procesional destaca por la imagen del Señor atado a la columna, tallado en madera policromada del siglo XVIII.</p>
+                <p class="fecha-salida">📅 Miércoles Santo</p>
+            </div>
+
+            <div class="cofradia-card">
+                <h4>Hermandad de la Humildad</h4>
+                <p>Conocida por su soberana entrada el Jueves Santo. Su imagen del Cristo de la Humildad es portada del escudo municipal de Melilla en ciertas fechas festivas.</p>
+                <p class="fecha-salida">📅 Jueves Santo</p>
+            </div>
+
+            <div class="cofradia-card">
+                <h4>Señorío de Flagelación</h4>
+                <p>Sale el Viernes Santo por la mañana. Su monumento floral y la estación de penitencia por las murallas de Melilla la Vieja es un espectáculo visual y espiritual único.</p>
+                <p class="fecha-salida">📅 Viernes Santo</p>
+            </div>
+
+            <div class="cofradia-card">
+                <h4>Cofradía del Rosario</h4>
+                <p>Sale el Sábado de Glorias con sus imágenes titulares. Una de las procesiones más alegres y coloridas, con el tradicional "saeta" interpretada desde los balcones.</p>
+                <p class="fecha-salida">📅 Sábado de Glorias</p>
+            </div>
+        </section>
+
+        <!-- Sección: Itinerarios -->
+        <section class="section" id="itinerarios">
+            <h2>Itinerarios y Recorridos</h2>
+
+            <p>Las procesiones parten habitualmente desde la zona de <strong>Melilla la Vieja</strong>, rodeando las históricas murallas y entrando por la puerta de <strong>Sidi M'abrouk</strong> hacia el Ensanche. La estación de penitencia por las murallas es única en España, ofreciendo unas vistas impresionantes del Mediterráneo.</p>
+
+            <div class="horario-container">
+                <table class="horario-table">
+                    <thead>
+                        <tr>
+                            <th>Cofradía</th>
+                            <th>Día</th>
+                            <th>Hora de Salida</th>
+                            <th>Recorrido Principal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cofradía del Cautivo</td>
+                            <td>Miércoles Santo</td>
+                            <td>20:30</td>
+                            <td>Murallas → Portal de Santa María → Paseo del Puerto</td>
+                        </tr>
+                        <tr>
+                            <td>Hermandad de la Humildad</td>
+                            <td>Jueves Santo</td>
+                            <td>00:00</td>
+                            <td>Plaza de España → Paseo del Puerto → Muelle</td>
+                        </tr>
+                        <tr>
+                            <td>Señorío de Flagelación</td>
+                            <td>Viernes Santo</td>
+                            <td>09:00</td>
+                            <td>Murallas → Calle López Domínguez → Plaza de Armas</td>
+                        </tr>
+                        <tr>
+                            <td>Cofradía del Rosario</td>
+                            <td>Sábado de Glorias</td>
+                            <td>11:00</td>
+                            <td>Melilla la Vieja → Ensanche Paseo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><strong>Nota:</strong> Los horarios pueden variar ligeramente según el año y las condiciones meteorológicas. Se recomienda consultar el programa oficial cada año.</p>
+        </section>
+
+        <!-- Galería -->
+        <section class="section" id="galeria">
+            <h2>Momentos y Detalles</h2>
+
+            <div class="galeria">
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop" alt="Procesión en Melilla">
+                    <div class="galeria-texto">Señor Cautivo</div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1519741497674-6113ba58a785?w=800&h=600&fit=crop" alt="Virgen en procesión">
+                    <div class="galeria-texto">Virgen de la Soledad</div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1563960319595-0a761e5e00f1?w=800&h=600&fit=crop" alt="Paso procesional">
+                    <div class="galeria-texto">Paso procesional</div>
+                </div>
+                <div class="galeria-item">
+                    <img src="https://images.unsplash.com/photo-1581091032185-06dba13296eb?w=800&h=600&fit=crop" alt="Estaciones de penitencia">
+                    <div class="galeria-texto">Estaciones de penitencia</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Contacto -->
+        <section class="section" id="contacto">
+            <h2>Contacto e Información</h2>
+
+            <p>Para más información sobre la Semana Santa de Melilla, puedes:</p>
+
+            <ul style="margin: 24px 0 0; padding-left: 24px;">
+                <li>Consultar la <a href="https://www.melilla.es" target="_blank" style="color: var(--accent);">web oficial del Ayuntamiento de Melilla</a></li>
+                <li>Visitar la <a href="https://www.turismomelilla.es" target="_blank" style="color: var(--accent);">Oficina de Turismo</a></li>
+                <li>Contactar con las cofradías directamente a través de sus sedes oficiales</li>
+            </ul>
+
+            <p style="margin-top: 32px; font-size: 0.9rem; color: var(--muted);">
+                Datos actualizados 2024 • Información turística de la Ciudad Autónoma de Melilla
+            </p>
+        </section>
+
+        <!-- Asistente Virtual Cofrade -->
+        <div id="chat-container" style="flex: 1; padding: 40px; max-width: 720px; margin: 0 auto; text-align: center;">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h3 style="color: var(--accent); margin-bottom: 12px;">🕯️ Asistente Virtual Cofrade</h3>
+                <p style="color: var(--muted); font-size: 1.1rem;">Pregunta lo que quieras sobre la Semana Santa de Melilla</p>
+            </div>
+            <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; padding: 32px; max-width: 560px; margin: 0 auto;">
+                <div id="chat-box" style="height: 380px; padding: 24px; overflow-y: auto; color: var(--fg); font-family: 'Georgia', serif; line-height: 1.6; text-align: left;">
+                    <p style="color: var(--muted);">¡Bienvenido! Soy tu asistente virtual sobre la Semana Santa de Melilla. Puedo ayudarte con:</p>
+                    <ul style="margin: 16px 0 0; padding-left: 24px;">
+                        <li>Horarios de procesiones</li>
+                        <li>Información sobre cofradías</li>
+                        <li>Recorridos y itinerarios</li>
+                        <li>Curiosidades históricas</li>
+                        <li>Tradiciones y saetas</li>
+                    </ul>
+                </div>
+                <div style="padding: 20px 24px; border-top: 1px solid var(--border); display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; align-items: center;">
+                    <input
+                        id="chat-input"
+                        type="text"
+                        style="flex: 1; padding: 14px 20px; border: 1px solid var(--border); border-radius: 20px 0 0 20px; background: var(--bg); color: var(--fg); font-size: 1rem; width: 100%; max-width: 400px; outline: none;"
+                        placeholder="Escribe tu pregunta..."
+                        autocomplete="off"
+                    >
+                    <button
+                        id="chat-btn"
+                        style="padding: 0 32px; background: var(--accent); color: #fff; border: none; border-radius: 0 20px 20px 0; cursor: pointer; font-weight: 600; font-size: 1rem; min-width: 140px;"
+                    >
+                        Enviar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Datos del asistente sobre Semana Santa de Melilla
+        const faqData = {
+            "horarios": "Las procesiones principales suelen salir a estas horas: Cautivo (Miércoles Santo, 20:30), Humildad (Jueves Santo, 00:00) y Flagelación (Viernes Santo, 09:00). Los horarios exactos pueden variar año a año.",
+            "cofradias": "Las cofradías más destacadas son: la Cofradía del Cautivo (Miércoles Santo), la Hermandad de la Humildad (Jueves Santo) y el Señorío de Flagelación (Viernes Santo). Cada una tiene su imagen titular y paso procesional. También destaca la Cofradía del Rosario que sale el Sábado de Glorias.",
+            "itinerarios": "Los recorridos parten generalmente de Melilla la Vieja, rodeando las murallas históricas y entrando por la puerta de Sidi M'abrouk hacia el Ensanche. La estación de penitencia por las murallas es única en España, ofreciendo vistas al Mediterráneo. Los recorridos típicos incluyen: Murallas → Portal de Santa María, Plaza de España → Paseo del Puerto, y Murallas → Calle López Domínguez.",
+            "virgen": "La Virgen de la Soledad y la Virgen del Rocío son las imágenes marianas más veneradas, saliendo en procesión el Viernes Santo por la noche y el Sábado de Glorias respectivamente. También destaca la Virgen del Carmen en algunas procesiones.",
+            "general": "La Semana Santa de Melilla declarada de Interés Turístico Nacional combina tradición milenaria con el paisaje único de la Ciudad Autónoma en el Mediterráneo. Sus procesiones nocturnas y diurnas, sus monumentos florales y su estación de penitencia por las murallas la hacen única en España.",
+            "saetas": "Las saetas son improvisaciones religiosas que se cantan desde los balcones y ventanas durante las procesiones. En Melilla son especialmente emotivas y forman parte esencial de la experiencia cofrade. Se suelen interpretar tras el paso de la imagen titular.",
+            "murallas": "La estación de penitencia por las murallas de Melilla la Vieja es única en España. Las procesiones atraviesan las antiguas murallas ofreciendo unas vistas impresionantes del mar Mediterráneo y del paisaje urbano de la Ciudad Autónoma."
+        };
+
+        // Elementos del DOM
+        const chatBox = document.getElementById('chat-box');
+        const chatInput = document.getElementById('chat-input');
+        const chatBtn = document.getElementById('chat-btn');
+
+        // Función para agregar mensaje al usuario
+        function addUserMessage(text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.style = 'margin: 16px 0; padding: 10px 16px; background: var(--user-bubble); color: var(--user-text); border-radius: 20px; max-width: 80%; float: right;';
+            msgDiv.textContent = 'Tú: ' + text;
+            chatBox.appendChild(msgDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Función para agregar respuesta del asistente
+        function addAssistantMessage(text, fromFAQ = false) {
+            const msgDiv = document.createElement('div');
+            msgDiv.style = 'margin: 16px 0; padding: 10px 16px; background: var(--assistant-bubble); color: var(--assistant-text); border-radius: 20px; max-width: 80%; float: left;';
+            const label = fromFAQ ? 'Asistente: ' : 'Asistente (búsqueda): ';
+            msgDiv.textContent = label + text;
+            chatBox.appendChild(msgDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Función para procesar la pregunta
+        function processQuestion(text) {
+            const lower = text.toLowerCase();
+
+            // Buscar en la base de conocimientos
+            for (const [key, value] of Object.entries(faqData)) {
+                if (lower.includes(key)) {
+                    addAssistantMessage(value, true);
+                    addUserMessage(text);
+                    return;
+                }
+            }
+
+            // Verificar sinónimos y términos relacionados
+            if (lower.includes('saeta') || lower.includes('cantar')) {
+                addAssistantMessage(faqData.general, false);
+                addUserMessage(text);
+                return;
+            }
+            if (lower.includes('muralla') || lower.includes('murallas')) {
+                addAssistantMessage(faqData.murallas, false);
+                addUserMessage(text);
+                return;
+            }
+            if (lower.includes('virgen') || lower.includes('maria')) {
+                addAssistantMessage(faqData.virgen, false);
+                addUserMessage(text);
+                return;
+            }
+
+            // Respuesta genérica si no encuentra nada específico
+            addAssistantMessage(`Gracias por tu pregunta sobre "${text}". Como asistente virtual de la Semana Santa de Melilla, puedo ayudarte con información sobre horarios, cofradías, itinerarios, tradiciones, saetas, las murallas y curiosidades históricas. ¿Sobre qué tema te gustaría hablar?`, false);
+            addUserMessage(text);
+        }
+
+        // Eventos
+        chatBtn.addEventListener('click', () => {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            addUserMessage(text);
+            processQuestion(text);
+            chatInput.value = '';
+        });
+
+        // Enter para enviar
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                chatBtn.click();
+            }
+        });
+
+        // Saludos iniciales
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                addAssistantMessage('¡Hola! Soy tu asistente virtual sobre la Semana Santa de Melilla. Puedo ayudarte con horarios, cofradías, itinerarios, tradiciones, saetas y curiosidades históricas. ¿En qué puedo ayudarte?', false);
+            }, 500);
+        });
+    </script>
+
+</body>
+</html>
